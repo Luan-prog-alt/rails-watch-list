@@ -1,0 +1,13 @@
+<h1 div class="container margin-top-negative"><%= @list.name %></h1>
+<div class="show-movies">
+<% @list.bookmarks.each do |bookmark| %>
+  <%= bookmark.movie.title %>
+  <%= bookmark.comment %>
+  <%= link_to "Delete a movie", bookmark_path(bookmark),
+    data: { turbo_method: :delete } %>
+<% end %>
+</div>
+<div class="show-links">
+<%= link_to "Back to lists", lists_path %>
+<%= link_to "Add a movie", new_list_bookmark_path(@list) %>
+</div>

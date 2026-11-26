@@ -1,0 +1,15 @@
+<h1>New Bookmark</h1>
+
+<%= form_with model: [@list, @bookmark] do |form| %>
+  <div>
+    <%= form.label :movie, "Choose a movie" %>
+    <%= form.collection_select :movie_id, Movie.all, :id, :title %>
+  </div>
+
+  <div>
+    <%= form.label :comment, "Your comment" %>
+    <%= form.text_field :comment %>
+  </div>
+
+  <%= form.submit %>
+<% end %>
