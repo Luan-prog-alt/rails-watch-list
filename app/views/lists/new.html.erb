@@ -1,6 +1,42 @@
-<h1>New list</h1>
+<div class="watch-navbar">
+  <div class="container">
+    <%= link_to root_path, class: "watch-logo" do %>
+      WATCH<span>LIST</span>
+    <% end %>
+  </div>
+</div>
 
-<%= form_with model: @list do |form| %>
-  <%= form.text_field :name %>
-  <%= form.submit %>
-<% end %>
+<div class="watch-page">
+  <div class="container">
+
+    <div class="watch-header">
+      <h1>Create a new list</h1>
+      <p>Give your movie collection a name.</p>
+    </div>
+
+    <div class="watch-form">
+
+      <%= form_with model: @list do |form| %>
+
+        <div class="mb-4">
+          <%= form.label :name, "List name", class: "form-label" %>
+
+          <%= form.text_field :name,
+                              class: "form-control",
+                              placeholder: "e.g. Marvel movies" %>
+        </div>
+
+        <div class="d-flex gap-2">
+          <%= form.submit "Create list", class: "watch-btn" %>
+
+          <%= link_to "Cancel",
+                      lists_path,
+                      class: "watch-btn-secondary" %>
+        </div>
+
+      <% end %>
+
+    </div>
+
+  </div>
+</div>

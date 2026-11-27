@@ -124,7 +124,7 @@ movies = [
   {
     title: "The Truman Show",
     overview: "A man gradually discovers that his entire life is actually the subject of a reality television show.",
-    poster_url: "https://image.tmdb.org/t/p/original/loRmRzQXZeqG78TqZuyvSlEQfZb.jpg",
+    poster_url: "https://image.tmdb.org/t/p/original/aCHn2TXYJfzPXQKA6r9mKPbMlUB.jpg",
     rating: 8.3
   },
   {
@@ -136,7 +136,11 @@ movies = [
 ]
 
 movies.each do |movie|
-  Movie.create!(movie)
+  Movie.find_or_create_by!(title: movie[:title]) do |new_movie|
+    new_movie.overview = movie[:overview]
+    new_movie.poster_url = movie[:poster_url]
+    new_movie.rating = movie[:rating]
+  end
 end
 
 puts "Created #{Movie.count} movies"

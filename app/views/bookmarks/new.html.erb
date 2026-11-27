@@ -1,15 +1,54 @@
-<h1>New Bookmark</h1>
-
-<%= form_with model: [@list, @bookmark] do |form| %>
-  <div>
-    <%= form.label :movie, "Choose a movie" %>
-    <%= form.collection_select :movie_id, Movie.all, :id, :title %>
+<div class="watch-navbar">
+  <div class="container">
+    <%= link_to root_path, class: "watch-logo" do %>
+      WATCH<span>LIST</span>
+    <% end %>
   </div>
+</div>
 
-  <div>
-    <%= form.label :comment, "Your comment" %>
-    <%= form.text_field :comment %>
+<div class="watch-page">
+  <div class="container">
+
+    <div class="watch-header">
+      <h1>Add a movie</h1>
+      <p>Add a movie to <strong><%= @list.name %></strong>.</p>
+    </div>
+
+    <div class="watch-form">
+
+      <%= form_with model: [@list, @bookmark] do |form| %>
+
+        <div class="mb-4">
+          <%= form.label :movie_id, "Choose a movie", class: "form-label" %>
+
+          <%= form.collection_select :movie_id,
+            Movie.all,
+            :id,
+            :title,
+            {},
+            { class: "form-select" } %>
+        </div>
+
+        <div class="mb-4">
+          <%= form.label :comment, "Your comment", class: "form-label" %>
+
+          <%= form.text_area :comment,
+                             class: "form-control",
+                             rows: 4,
+                             placeholder: "What do you think about this movie?" %>
+        </div>
+
+        <div class="d-flex gap-2">
+          <%= form.submit "Add movie", class: "watch-btn" %>
+
+          <%= link_to "Cancel",
+                      list_path(@list),
+                      class: "watch-btn-secondary" %>
+        </div>
+
+      <% end %>
+
+    </div>
+
   </div>
-
-  <%= form.submit %>
-<% end %>
+</div>

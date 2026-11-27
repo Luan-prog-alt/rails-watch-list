@@ -1,10 +1,61 @@
-<h1>Lists</h1>
-<p>Find me in app/views/lists/index.html.erb</p>
+<div class="watch-navbar">
+  <div class="container d-flex align-items-center">
 
-<% @lists.each do |list| %>
-  <h2><%= list.name %></h2>
+    <%= link_to root_path, class: "watch-logo me-4" do %>
+      WATCH<span>LIST</span>
+    <% end %>
 
-  <%= link_to "Lists info", list_path(list) %>
-<% end %>
+    <div class="watch-search flex-grow-1">
+      <%= form_with url: lists_path, method: :get, local: true do %>
+        <div class="search-form-control">
+          <input
+            type="text"
+            name="query"
+            class="form-control"
+            placeholder="Search movies..."
+          >
 
-<%= link_to "New list", new_list_path %>
+          <button type="submit" class="watch-search-btn">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="watch-nav-links ms-4">
+      <%= link_to "My lists", lists_path %>
+      <%= link_to "New list", new_list_path %>
+    </div>
+
+  </div>
+</div>
+
+<div class="watch-banner">
+  <div class="watch-banner-content">
+    <h1>Save any kind of movies</h1>
+    <p>Your favorite films, all in one place.</p>
+  </div>
+</div>
+
+<div class="watch-page">
+  <div class="container">
+
+    <div class="watch-header">
+      <h1>Your movie lists</h1>
+      <p>Keep your favorite movies organized in one place.</p>
+    </div>
+
+    <div class="watch-lists">
+      <% @lists.each do |list| %>
+        <div class="watch-list-card">
+          <div class="watch-list-card-content">
+            <h2><%= list.name %></h2>
+
+            <%= link_to "View list →", list_path(list) %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+  </div>
+</div>
