@@ -25,6 +25,10 @@
                               class: "form-control",
                               placeholder: "e.g. Marvel movies" %>
         </div>
+        <div class="mb-4">
+          <%= form.label :photo, "Upload a cover image", class: "form-label" %>
+          <%= form.file_field :photo, class: "form-control" %>
+        </div>
 
         <div class="d-flex gap-2">
           <%= form.submit "Create list", class: "watch-btn" %>

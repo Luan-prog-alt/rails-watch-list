@@ -25,6 +25,11 @@
       </div>
     </div>
 
+     <% if @list.photo.attached? %>
+        <%= image_tag @list.photo, class: "watch-list-show-image" %>
+     <% end %>
+
+
     <% if @list.bookmarks.any? %>
 
       <div class="movie-grid">

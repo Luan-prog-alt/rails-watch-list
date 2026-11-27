@@ -48,6 +48,9 @@
     <div class="watch-lists">
       <% @lists.each do |list| %>
         <div class="watch-list-card">
+          <% if list.photo.attached? %>
+            <%= image_tag list.photo, class: "watch-list-card-image" %>
+          <% end %>
           <div class="watch-list-card-content">
             <h2><%= list.name %></h2>
 
